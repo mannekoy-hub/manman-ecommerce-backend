@@ -17,15 +17,16 @@ model categories {
 }
 
 model User {
-  id       Int      @id @default(autoincrement())
-  email    String   @unique
-  username String   @unique
-  picture  String?
-  googleId String?  @unique @map("google_id")
-  password String?
-  createAt DateTime @default(now()) @map("created_at")
-  todos    Todo[]
-  order    Order[]
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  username  String     @unique
+  picture   String?
+  googleId  String?    @unique @map("google_id")
+  password  String?
+  createAt  DateTime   @default(now()) @map("created_at")
+  todos     Todo[]
+  order     Order[]
+  cartItems CartItem[]
 
   @@map("users")
 }
@@ -52,6 +53,7 @@ model products {
   created_at     DateTime    @default(now()) @db.Timestamptz(6)
   categories     categories? @relation(fields: [category_id], references: [id], onUpdate: NoAction)
   orderItems     OrderItem[]
+  cartItems      CartItem[]
 }
 
 /// Admin Role
@@ -111,4 +113,15 @@ model OrderItem {
   product products @relation(fields: [productId], references: [id])
 
   @@map("order_items")
+}
+
+model CartItem {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  productId Int
+  quantity  Int      @default(1)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   products @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
 }
