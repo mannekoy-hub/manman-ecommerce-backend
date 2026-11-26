@@ -76,7 +76,7 @@ router.post("/", authMiddleware, async (req, res) => {
     wanted.set(productId, (wanted.get(productId) ?? 0) + quantity);
   }
 
-  // 2. Validate the delivery address
+
   const a = req.body?.address ?? {};
   const address = {
     fullName: text(a.fullName, 100),
@@ -96,14 +96,13 @@ router.post("/", authMiddleware, async (req, res) => {
     return res.status(400).json({ message: "Please enter a valid phone number" });
   }
 
-  //dito nag stop
 
   try {
-    // 3. Everything below succeeds together or not at all
+ 
     const order = await prisma.$transaction(async (tx) => {
       const ids = [...wanted.keys()];
 
-      // Prices and stock always come from the database, never from the browser
+      
       const found = await tx.products.findMany({
         where: { id: { in: ids } },
         select: { id: true, name: true, price: true },
@@ -120,7 +119,7 @@ router.post("/", authMiddleware, async (req, res) => {
         const product = byId.get(productId);
         if (!product) fail(400, "One or more products in your cart no longer exist");
 
-        // Take the stock only if enough is left (safe even if two people order at once)
+      
         const updated = await tx.products.updateMany({
           where: { id: productId, stock_quantity: { gte: quantity } },
           data: { stock_quantity: { decrement: quantity } },
@@ -193,7 +192,6 @@ router.get("/:id", authMiddleware, async (req, res) => {
   }
 
   try {
-    // Filtering by userId means nobody can read someone else's order
     const order = await prisma.order.findFirst({
       where: { id, userId },
       include: { items: true },

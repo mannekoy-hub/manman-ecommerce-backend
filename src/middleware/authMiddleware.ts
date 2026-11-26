@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express"; // Use Express types for the request, response, and next step.
+import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken"; // Use JWT tools to check whether a token is trusted.
 
 function authMiddleware(req: Request, res: Response, next: NextFunction): void {
