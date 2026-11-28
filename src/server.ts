@@ -7,6 +7,7 @@ import authRoutes from "./routes/authRoutes.ts";
 import todoRoutes from "./routes/todoRoutes.ts";
 import productRoutes from "./routes/productRoutes.ts";
 import orderRoutes from "./routes/orderRoutes.ts";
+import cartRoutes from "./routes/cartRoutes.ts";
 
 
 const app = express();
@@ -19,6 +20,7 @@ app.use("/auth", authRoutes);
 app.use("/todos", todoRoutes);
 app.use("/products", productRoutes);
 app.use("/order", orderRoutes);
+app.use("/cart", cartRoutes)
 app.use(errorHandler);
 
 app.listen(PORT, () => {
