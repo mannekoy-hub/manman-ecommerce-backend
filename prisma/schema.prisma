@@ -2,6 +2,8 @@
 ///npx prisma db push.
 ///npx prisma generate.
 
+///npx prisma studio
+
 generator client {
   provider = "prisma-client-js"
 }
